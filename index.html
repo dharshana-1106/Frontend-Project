@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="https://img.freepik.com/premium-vector/ladies-fashion-logo-vector-design-white-background_917213-252711.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendHub | Your Fashion Destination</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-violet: #2a004f;
+            --light-violet: #5a189a;
+            --white: #ffffff;
+            --gray: #f4f4f4;
+            --sale-red: #d90429;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: white; overflow-x: hidden; }
+        .hidden { display: none !important; }
+
+        /* --- Responsive Navbar --- */
+        .navbar { background: var(--dark-violet); color: white; padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; flex-wrap: wrap; }
+        .nav-logo { font-size: 1.5rem; font-weight: 800; cursor: pointer; }
+        .nav-search { flex: 0 1 50%; display: flex; align-items: center; background: white; border-radius: 5px; padding: 5px 10px; order: 3; margin-top: 10px; width: 100%; }
+        
+        @media (min-width: 768px) {
+            .nav-logo { font-size: 1.8rem; }
+            .nav-search { order: 2; margin-top: 0; flex: 0 1 40%; width: auto; }
+        }
+
+        .nav-search input { border: none; width: 100%; outline: none; padding: 5px; color: black; font-size: 0.9rem; }
+        /* Style for new icons */
+        .search-action-icons { display: flex; gap: 12px; color: #666; font-size: 1rem; cursor: pointer; }
+        
+        .nav-icons { display: flex; gap: 20px; font-size: 1.3rem; cursor: pointer; order: 2; }
+        @media (min-width: 768px) { .nav-icons { order: 3; } }
+        
+        .cart-icon { position: relative; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: var(--sale-red); font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; font-weight: bold; }
+
+        /* Headers & Banners */
+        .page-header { background: var(--dark-violet); color: white; padding: 20px; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 1.2rem; }
+        .category-nav { display: flex; justify-content: center; gap: 10px; padding: 15px; background: var(--gray); flex-wrap: wrap; }
+        .cat-btn { padding: 8px 15px; border: none; background: var(--light-violet); color: white; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: 0.3s; }
+        @media (min-width: 768px) { .cat-btn { font-size: 0.9rem; padding: 10px 25px; } }
+        .sale-banner { background: var(--sale-red); color: white; text-align: center; padding: 8px; font-weight: bold; font-size: 0.9rem; }
+
+        /* --- Responsive Product Grid --- */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
+            padding: 20px 4%; 
+        }
+        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (min-width: 1400px) { .product-grid { grid-template-columns: repeat(5, 1fr); } }
+
+        .product-card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white; cursor: pointer; transition: 0.3s; }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        @media (min-width: 768px) { .product-card img { height: 260px; } }
+        .p-info { padding: 10px; text-align: center; }
+        .p-name { font-size: 0.85rem; font-weight: 600; color: #333; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .p-rating { color: #fbc02d; font-size: 0.8rem; }
+        .p-price { font-weight: bold; margin-top: 5px; font-size: 1rem; }
+
+        /* --- Product & Sidebar Layout --- */
+        .product-layout { display: flex; flex-direction: column; }
+        @media (min-width: 768px) { .product-layout { flex-direction: row; } }
+        
+        .sidebar { width: 100%; padding: 15px; background: #fdfdfd; border-bottom: 1px solid #eee; }
+        @media (min-width: 768px) { .sidebar { width: 250px; border-right: 1px solid #eee; border-bottom: none; min-height: 100vh; } }
+        
+        .filter-container { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 10px; }
+        @media (min-width: 768px) { .filter-container { flex-direction: column; overflow-x: visible; } }
+        
+        .filter-item { padding: 8px 15px; border: 1px solid #ddd; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 0.85rem; }
+        @media (min-width: 768px) { .filter-item { border: none; border-bottom: 1px solid #eee; border-radius: 0; padding: 12px 10px; } }
+
+        /* --- Shop Page Responsive --- */
+        .shop-container { display: flex; flex-direction: column; padding: 20px 5%; gap: 20px; align-items: center; }
+        @media (min-width: 992px) { .shop-container { flex-direction: row; padding: 40px 10%; gap: 50px; align-items: flex-start; } }
+        
+        .shop-img { width: 100%; max-width: 400px; }
+        .shop-img img { width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .shop-info { width: 100%; }
+        .shop-info h1 { font-size: 1.5rem; color: var(--dark-violet); }
+        @media (min-width: 768px) { .shop-info h1 { font-size: 2rem; } }
+        
+        .shop-info select, .shop-info input { padding: 10px; width: 100%; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        .btn-group { display: flex; gap: 10px; flex-direction: column; }
+        @media (min-width: 480px) { .btn-group { flex-direction: row; } }
+        
+        .action-btn { flex: 1; padding: 12px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+        .btn-cart { background: white; border: 2px solid var(--dark-violet); color: var(--dark-violet); }
+        .btn-buy { background: var(--dark-violet); color: white; }
+
+        /* --- Cart & Checkout Responsive --- */
+        .cart-container { padding: 20px 5%; }
+        .cart-item { display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #eee; margin-bottom: 10px; border-radius: 8px; }
+        .cart-item img { width: 60px; height: 80px; object-fit: cover; }
+        @media (min-width: 768px) { .cart-item img { width: 90px; height: 110px; } }
+        
+        .checkout-box { display: flex; flex-direction: column; gap: 20px; padding: 20px 5%; }
+        @media (min-width: 992px) { .checkout-box { flex-direction: row; padding: 40px 8%; gap: 40px; } }
+        .order-summary-box { background: var(--gray); padding: 20px; border-radius: 10px; }
+        .delivery-form-box { border: 1px solid #ddd; padding: 20px; border-radius: 10px; }
+        .delivery-form-box input, .delivery-form-box textarea, .delivery-form-box select { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+
+        /* Popups */
+        .overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); display:none; justify-content:center; align-items:center; z-index: 2000; padding: 20px; }
+        .popup { background: white; padding: 30px; border-radius: 12px; text-align: center; width: 100%; max-width: 350px; }
+        .popup button { margin-top: 15px; padding: 10px 25px; background: var(--dark-violet); color: white; border: none; border-radius: 5px; cursor: pointer; width: 100%; }
+        
+        /* New Styles for Sidebar Navigation */
+        .cat-link { display: block; padding: 8px 10px; color: var(--light-violet); text-decoration: none; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
+        .cat-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo" onclick="showPage('index')">TrendHub</div>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="openCart()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+        </div>
+        <div class="nav-search">
+            <input type="text" placeholder="Search brands, outfits...">
+            <div class="search-action-icons">
+                <i class="fas fa-microphone"></i>
+                <i class="fas fa-camera"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section id="index-page">
+        <div class="category-nav">
+            <button class="cat-btn" onclick="openCategory('Mens Wear')">MEN'S WEAR</button>
+            <button class="cat-btn" onclick="openCategory('Womens Wear')">WOMEN'S WEAR</button>
+            <button class="cat-btn" onclick="openCategory('Childrens Wear')">KIDS' WEAR</button>
+        </div>
+        <div class="sale-banner">FLASH SALE: FLAT 60% OFF!</div>
+        <div class="product-grid" id="main-grid"></div>
+    </section>
+
+    <section id="product-page" class="hidden">
+        <div class="page-header" id="cat-header">Category</div>
+        <div class="product-layout">
+            <div class="sidebar">
+                <p style="font-weight:bold; margin-bottom:5px; font-size:0.9rem; color: #555;">GO TO</p>
+                <div style="margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+                    <span class="cat-link" onclick="openCategory('Mens Wear')">Men's Wear</span>
+                    <span class="cat-link" onclick="openCategory('Womens Wear')">Women's Wear</span>
+                    <span class="cat-link" onclick="openCategory('Childrens Wear')">Kids' Wear</span>
+                </div>
+
+                <p style="font-weight:bold; margin-bottom:10px; font-size:0.9rem">FILTERS</p>
+                <div class="filter-container" id="sidebar-content"></div>
+            </div>
+            <div class="product-grid" id="filtered-grid" style="flex:1"></div>
+        </div>
+    </section>
+
+    <section id="shop-page" class="hidden">
+        <div class="shop-container">
+            <div class="shop-img" id="shop-img"></div>
+            <div class="shop-info">
+                <h1 id="shop-title">Product Name</h1>
+                <p id="shop-rate" style="color:orange; font-weight:bold;"></p>
+                <h2 id="shop-price" style="margin: 10px 0;"></h2>
+                
+                <label style="font-size:0.85rem">Select Size:</label>
+                <select id="size-dropdown">
+                    <option>S</option><option>M</option><option>L</option>
+                    <option>XL</option><option>XXL</option><option>XXXL</option>
+                </select>
+
+                <label style="font-size:0.85rem">Quantity:</label>
+                <input type="number" id="shop-qty" value="1" min="1">
+
+                <div class="btn-group">
+                    <button class="action-btn btn-cart" onclick="addToCart()">Add to Cart</button>
+                    <button class="action-btn btn-buy" onclick="goCheckoutDirect()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cart-page" class="hidden">
+        <div class="page-header">My Cart</div>
+        <div class="cart-container" id="cart-list"></div>
+        <div style="text-align: center; padding: 20px;">
+            <h3 id="cart-empty-txt" class="hidden">Your cart is empty!</h3>
+            <button class="cat-btn" onclick="showPage('index')">Go Back to Shop</button>
+        </div>
+    </section>
+
+    <section id="delivery-page" class="hidden">
+        <div class="page-header">Secure Checkout</div>
+        <div class="checkout-box">
+            <div class="order-summary-box">
+                <h3 style="margin-bottom:15px">Order Summary</h3>
+                <div id="checkout-item-details"></div>
+            </div>
+            <div class="delivery-form-box">
+                <h3 style="margin-bottom:15px">Shipping Address</h3>
+                <input type="text" placeholder="Full Name">
+                <input type="tel" placeholder="Phone Number">
+                <textarea rows="3" placeholder="Full Address"></textarea>
+                <select id="pay-select" onchange="checkPay()">
+                    <option value="cod">Cash on Delivery</option>
+                    <option value="online">Online Payment</option>
+                </select>
+                <div id="online-details" class="hidden">
+                    <select><option>UPI (PhonePe/GPay)</option><option>Credit/Debit Card</option></select>
+                </div>
+                <button class="action-btn btn-buy" style="width:100%" onclick="placeOrder()">Confirm My Order</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="overlay" id="pop-cart">
+        <div class="popup"><h3>Added to Cart! 🛍️</h3><button onclick="closePop()">Continue Shopping</button></div>
+    </div>
+    <div class="overlay" id="pop-order">
+        <div class="popup"><h3>Order Placed! 🎉</h3><p style="font-size:0.9rem; margin-top:5px">Arriving within 10 days.</p><button onclick="finalReset()">Done</button></div>
+    </div>
+
+    <script>
+        const products = [
+            // WOMEN'S WEAR (20 Items)
+            { id: "w1", category: "Womens Wear", sub: "Traditional Wears", name: "Bridal look Banarasi", price: 1200, rating: "4.5", img: "https://www.samyakk.com/blog/wp-content/uploads/2023/02/re1677_1-1.jpg" },
+            { id: "w2", category: "Womens Wear", sub: "Traditional Wears", name: "Elegant Red Banarasi", price: 1500, rating: "4.2", img: "https://cdn.shopify.com/s/files/1/0598/9764/3169/products/traditional-paithani-silk-saree-in-bridal-red-colorpssrppvtrapthni0007-514937.jpg?v=1677684589&width=1445" },
+            { id: "w3", category: "Womens Wear", sub: "Party Wear", name: "Long Floral Maxi", price: 2000, rating: "4.8", img: "https://suvidhafashion.com/cdn/shop/files/TTF-1085_1.jpg?v=1690356362&width=600" },
+            { id: "w4", category: "Womens Wear", sub: "Party Wear", name: "Blue Princess Floral Maxi with a Stones", price: 2200, rating: "4.1", img: "https://assets0.mirraw.com/images/11734539/image_zoom.jpeg?1691492363" },
+            { id: "w5", category: "Womens Wear", sub: "Modern Wear", name: "Elegant Office Wear", price: 1800, rating: "4.3", img: "https://tse2.mm.bing.net/th/id/OIP._fGoFIijGnHXHe2MXaJAXwHaNK?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: "w6", category: "Womens Wear", sub: "Modern Wear", name: "Two in One", price: 1700, rating: "4.0", img: "https://tse1.explicit.bing.net/th/id/OIP.wbenF4kGoR_RxJyM8rpX2wHaL2?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: "w7", category: "Womens Wear", sub: "Kurti Sets", name: "Pink open Cut Kurti", price: 900, rating: "4.4", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_100,w_1080/v1/assets/images/2024/OCTOBER/11/ySrsHx44_ffdf0db576c94409adbc340d317f3dc9.jpg" },
+            { id: "w8", category: "Womens Wear", sub: "Kurti Sets", name: "'V' neck Blue Umbrella Kurti", price: 1100, rating: "4.5", img: "https://i.etsystatic.com/46718600/r/il/c84c5e/5629027391/il_1080xN.5629027391_8dsg.jpg" },
+            { id: "w9", category: "Womens Wear", sub: "Kurti Sets", name: "Mermaid Peacock Blue Open cut Kurti", price: 1300, rating: "4.2", img: "https://tse4.mm.bing.net/th/id/OIP.m2mx4PWPxPGHCLh53_qA-QHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: "w10", category: "Womens Wear", sub: "Kurti Sets", name: "Yellow Casual Kurti with Palazzo", price: 1400, rating: "3.9", img: "https://i.pinimg.com/736x/f9/d9/16/f9d916467e94443a489412c0445065fc.jpg" },
+            { id: "w11", category: "Womens Wear", sub: "Modern Wear", name: "Diana Modern Wear", price: 500, rating: "4.6", img: "https://i.etsystatic.com/6286575/r/il/9484d0/3422551057/il_570xN.3422551057_r1sn.jpg" },
+            { id: "w12", category: "Womens Wear", sub: "Modern Wear", name: "Elegant Black Office Wear", price: 600, rating: "4.3", img: "https://myquickurl.com/cheerfultalks.com/45-cheerfultalks_20240831202358.webp" },
+            { id: "w13", category: "Womens Wear", sub: "Frocks", name: "Colourful Floral Frock", price: 1600, rating: "4.7", img: "https://i.pinimg.com/originals/a0/ed/75/a0ed7510d1adb6d755f005eb017696c8.jpg" },
+            { id: "w14", category: "Womens Wear", sub: "Frocks", name: "Red Pattern Knee Length Frock", price: 1550, rating: "4.1", img: "https://img1.exportersindia.com/product_images/bc-full/2022/3/9852091/1646113953_p_6223276_1523534.jpeg" },
+            { id: "w15", category: "Womens Wear", sub: "Traditional Wears", name: "Silk Half Saree", price: 2500, rating: "4.9", img: "https://i.pinimg.com/originals/31/63/8e/31638e36f4fbf6f464a2063ff1b3d63e.jpg" },
+            { id: "w16", category: "Womens Wear", sub: "Traditional Wears", name: "Baby Pink Gorgettae Half Saree", price: 2800, rating: "4.4", img: "https://designerblouse.co/blog/wp-content/uploads/2025/05/Half-Saree-Blouse-Designs.jpg" },
+            { id: "w17", category: "Womens Wear", sub: "Frocks", name: "Yellow Casual Frock", price: 1350, rating: "4.2", img: "https://5.imimg.com/data5/SELLER/Default/2023/12/370758190/QW/QJ/WS/189835418/anarkali-feeding-maternity-kurti-1000x1000.jpg" },
+            { id: "w18", category: "Womens Wear", sub: "Frocks", name: "White Mid Cut Kurti", price: 1900, rating: "4.6", img: "https://medias.utsavfashion.com/media/catalog/product/cache/1/small_image/295x/040ec09b1e35df139433887a97daa66f/d/i/digital-printed-rayon-long-kurta-in-off-white-v1-tpa4048.jpg" },
+            { id: "w19", category: "Womens Wear", sub: "Party Wear", name: "Baby Pink Princess Wear", price: 2100, rating: "4.5", img: "https://suvidhafashion.com/cdn/shop/files/TTF1094_2.jpg?v=1685181419&width=600" },
+            { id: "w20", category: "Womens Wear", sub: "Party Wear", name: "Black Princess Wear", price: 1450, rating: "4.3", img: "https://i5.walmartimages.com/seo/Glonme-Women-Bridesmaid-Dresses-Floral-Print-Prom-Gown-Lace-Maxi-Dress-Wedding-Formal-Sundress-3-4-Sleeve-Long-Black-M_76a75809-4dbb-400d-bb89-1d28bae3134a.4c3273d61fc8a9f4118c7076ac6ae24b.jpeg" },
+
+            // MEN'S WEAR (20 Items)
+            { id: "m1", category: "Mens Wear", sub: "Traditional Wear", name: "King Look Blue Kurta", price: 1500, rating: "4.5", img: "https://i.etsystatic.com/23552080/r/il/982e3a/6050673773/il_fullxfull.6050673773_t9fv.jpg" },
+            { id: "m2", category: "Mens Wear", sub: "Traditional Wear", name: "Groom Look Traditional Wear", price: 1800, rating: "4.6", img: "https://ramrajcotton.in/cdn/shop/files/175A8091.jpg?v=1758521641&width=800" },
+            { id: "m3", category: "Mens Wear", sub: "Modern Wear", name: "Cool Look Full Hand Modern Wear", price: 1200, rating: "4.3", img: "https://i.pinimg.com/736x/46/73/54/467354695d8c242002754763aabf1568.jpg" },
+            { id: "m4", category: "Mens Wear", sub: "Modern Wear", name: "Casual Modern Wear", price: 1400, rating: "4.2", img: "https://img.freepik.com/premium-photo/navy-blue-suit-white-round-neck-tshirt-white-shoes-flat-vector-illustration_1106493-85538.jpg" },
+            { id: "m5", category: "Mens Wear", sub: "Shirts", name: "Jean Cloth Shirt", price: 800, rating: "4.4", img: "https://i.pinimg.com/originals/1d/6a/eb/1d6aebfb6716d4f4a5ee049f4bb9a056.jpg" },
+            { id: "m6", category: "Mens Wear", sub: "Shirts", name: "Formal Red Shirt", price: 900, rating: "4.0", img: "https://i.pinimg.com/originals/45/7f/a7/457fa76858612ae60b9a04ab8f267dee.jpg" },
+            { id: "m7", category: "Mens Wear", sub: "Jeans", name: "Blue Jean", price: 1300, rating: "4.1", img: "https://i5.walmartimages.com/seo/Wrangler-Men-s-Slim-Straight-Fit-Jean-with-Stretch_818127b0-8f70-4de5-bdff-9ce20801b035.b510ad9dab52718170e7ca1f1ba897cd.jpeg" },
+            { id: "m8", category: "Mens Wear", sub: "Jeans", name: "Dark Blue Jean", price: 1500, rating: "4.5", img: "https://tse4.mm.bing.net/th/id/OIP.tqW5Oj2eSedlAZsImB9beAHaJ4?w=2000&h=2667&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: "m9", category: "Mens Wear", sub: "Tshirts", name: "Gray T-Shirt", price: 500, rating: "4.7", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_100,w_1080/v1/assets/images/9083099/2019/6/12/a347729b-2894-4d7f-92e5-f1da9325e3101560342318887-Roadster-Men-Grey-Printed-T-shirt-8641560342317288-1.jpg" },
+            { id: "m10", category: "Mens Wear", sub: "Tshirts", name: "Army Color T-Shirt", price: 600, rating: "4.3", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_100,w_1080/v1/assets/images/11533988/2020/7/6/88c1284c-1258-4a31-9bd6-04c10bf28c601594033318443-Roadster-Men-Olive-Green-Printed-Round-Neck-T-shirt-40115940-1.jpg" },
+            { id: "m11", category: "Mens Wear", sub: "Shirts", name: "Designing Full Hand Shirt", price: 850, rating: "4.2", img: "https://th.bing.com/th/id/R.1c582764303c45deef852f7ab4fc79b2?rik=5b9%2bfs8FlOAF%2fw&riu=http%3a%2f%2fnakhclothing.com%2fcdn%2fshop%2fproducts%2fDSC_2167copybr24.jpg%3fv%3d1712658775&ehk=UQB%2fZHLfrYya0qgspZYJJfBPXP5EnhF3UCRuUFOPgFo%3d&risl=&pid=ImgRaw&r=0" },
+            { id: "m12", category: "Mens Wear", sub: "Jeans", name: "Dark Blur Loose Fit Jean", price: 1450, rating: "4.4", img: "https://img.ltwebstatic.com/images3_pi/2024/12/09/32/173370964949ff0d1129fadd26178badf02d070f37_thumbnail_600x.jpg" },
+            { id: "m13", category: "Mens Wear", sub: "Tshirts", name: "Horizondal Lined T-Shirt", price: 550, rating: "4.0", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_100,w_1080/v1/assets/images/12907636/2021/4/5/fd73c6c6-d8c1-4589-b2a6-432f45e27b601617612533442-Roadster-Men-Tshirts-3721617612532630-1.jpg" },
+            { id: "m14", category: "Mens Wear", sub: "Modern Wear", name: "Casual Kurta Shirt", price: 1600, rating: "4.5", img: "https://i.pinimg.com/originals/78/67/56/786756346fdbbfb748b97059235f71e0.jpg" },
+            { id: "m15", category: "Mens Wear", sub: "Traditional Wear", name: "Groom Look Kurta with Coat", price: 2000, rating: "4.8", img: "https://i.etsystatic.com/41419909/r/il/ca3e37/6759188925/il_1080xN.6759188925_35nu.jpg" },
+            { id: "m16", category: "Mens Wear", sub: "Shirts", name: "Stylish Green Shirt", price: 750, rating: "4.1", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_100,w_1080/v1/assets/images/22412062/2023/3/18/181e5a12-ce71-4ded-bb25-568ce697d43d1679110924768FOGAMenGreenOpaqueCasualShirt1.jpg" },
+            { id: "m17", category: "Mens Wear", sub: "Jeans", name: "Sky Blue Loose Fit Jean", price: 1200, rating: "4.3", img: "https://img.ltwebstatic.com/images3_pi/2024/12/06/97/1733450042ffabf8608ab480dd016c7224e7eee0b9_thumbnail_600x.jpg" },
+            { id: "m18", category: "Mens Wear", sub: "Tshirts", name: "Dark Blue with White T-Shirt", price: 450, rating: "4.6", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_100,w_1080/v1/assets/images/11533390/2020/5/31/7b1c0450-eaed-44ca-a390-ae70fa5c86c41590946304764TommyHilfigerMenBlueSolidRegularFitChinoShortsShirtsMastHarb1.jpg" },
+            { id: "m19", category: "Mens Wear", sub: "Modern Wear", name: "Vacation Wear", price: 1800, rating: "4.4", img: "https://i.pinimg.com/736x/4b/ea/c1/4beac1a2ceb6ff197cd14c57547d5356.jpg" },
+            { id: "m20", category: "Mens Wear", sub: "Traditional Wear", name: "Traditional Kurta Shirt", price: 2200, rating: "4.7", img: "https://static.toiimg.com/photo/86404821.cms?width=150&resizemode=4" },
+
+            // CHILDREN'S WEAR (20 Items)
+            { id: "k1", category: "Childrens Wear", sub: "Traditional Wear", name: "Traditional Silk Dress", price: 800, rating: "4.5", img: "https://assets0.mirraw.com/images/11851843/_08A9927--------------------_cop_zoom.jpg?1694931895" },
+            { id: "k2", category: "Childrens Wear", sub: "Modern Wear", name: "Baby Pink Modern Wear", price: 600, rating: "4.2", img: "https://5.imimg.com/data5/OJ/NC/SD/SELLER-89979656/kids-modern-gown-1000x1000.jpg" },
+            { id: "k3", category: "Childrens Wear", sub: "Casuals", name: "Baby Pink Frock", price: 400, rating: "4.8", img: "https://i.pinimg.com/originals/e5/26/f2/e526f209ccdbc24707de3f4511d6de9c.jpg" },
+            { id: "k4", category: "Childrens Wear", sub: "Traditional Wear", name: "Traditonal Red with Black Dress", price: 900, rating: "4.1", img: "https://assets0.mirraw.com/images/10989731/new_Image-2_zoom.jpg?1670579094" },
+            { id: "k5", category: "Childrens Wear", sub: "Modern Wear", name: "Green western Wear", price: 700, rating: "4.3", img: "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_75,w_1080/v1/assets/images/2025/APRIL/15/TewSFPct_ecb2c88feb934c85bd6bf8650cfbac9d.jpg" },
+            { id: "k6", category: "Childrens Wear", sub: "Casuals", name: "Night Suit", price: 350, rating: "4.0", img: "https://i5.walmartimages.com/seo/Hello-Kitty-Sanrio-Girls-Pajamas-Kawaii-Anime-Cinnamoroll-Kuromi-My-Melody-Short-Sleeve-Summer-Cartoon-Cute-Clothes-Gift_44d55c9f-facc-4821-a27c-c209edde9e3d.0f3af3a37b26f6297b2840c80ea139e8.jpeg" },
+            { id: "k7", category: "Childrens Wear", sub: "Traditional Wear", name: "Traditional Coat Wear", price: 1000, rating: "4.4", img: "https://i.etsystatic.com/18783130/r/il/b03aff/4196979068/il_1080xN.4196979068_nag8.jpg" },
+            { id: "k8", category: "Childrens Wear", sub: "Modern Wear", name: "Western Jean Wear", price: 750, rating: "4.5", img: "https://tse1.mm.bing.net/th/id/OIP.Z81bk8_mVE-5fzWy3TMQmwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: "k9", category: "Childrens Wear", sub: "Casuals", name: "Casual Wear", price: 450, rating: "4.2", img: "https://www.lacoquetakids.com/cdn/shop/files/AlconMustardStripeBoyPoloShirt_BocusiLightBlueBoyShorts_AvarcaTanSandals.jpg?v=1739444265&width=1296" },
+            { id: "k10", category: "Childrens Wear", sub: "Traditional Wear", name: "Traditonal Kurta with Coat Wear", price: 1100, rating: "4.6", img: "https://www.pinkblueindia.com/blog/wp-content/uploads/2016/12/indian-boys-bollywood-style-kurta-shalwar.jpg" },
+            { id: "k11", category: "Childrens Wear", sub: "Modern Wear", name: "Horizondal Lined T-Shirt with Loose Fit Pant", price: 650, rating: "4.3", img: "https://image.hm.com/assets/hm/6d/f0/6df0289464a7907985e8471145a64b28e4b2b337.jpg?imwidth=264" },
+            { id: "k12", category: "Childrens Wear", sub: "Casuals", name: "Horizondal Lined T-shirt with Short", price: 300, rating: "4.7", img: "https://tommy-europe.scene7.com/is/image/TommyEurope/KB0KB08948_DW5_alternate1?$b2c_uplp_listing_2560$" },
+            { id: "k13", category: "Childrens Wear", sub: "Traditional Wear", name: "Groom Look Wear", price: 1200, rating: "4.1", img: "https://ramrajcotton.in/cdn/shop/files/ECOM02352.jpg?v=1696496778&width=1080" },
+            { id: "k14", category: "Childrens Wear", sub: "Modern Wear", name: "Stylish Shirt with Jean", price: 800, rating: "4.4", img: "https://i.pinimg.com/originals/8a/fc/b0/8afcb0350e61c2c52483a12f18cb8e3d.jpg" },
+            { id: "k15", category: "Childrens Wear", sub: "Casuals", name: "Casual T-Shirt with short", price: 500, rating: "4.5", img: "https://tommy-europe.scene7.com/is/image/TommyEurope/KB0KB08820_C30_alternate1?$b2c_uplp_listing_2560$" },
+            { id: "k16", category: "Childrens Wear", sub: "Traditional Wear", name: "Elegant Lavander Silk Maxi", price: 950, rating: "4.2", img: "https://lagorii.com/cdn/shop/files/5_1778e912-1907-4f1a-a7ff-345c1fd8efa9_534x.jpg?v=1738049957" },
+            { id: "k17", category: "Childrens Wear", sub: "Modern Wear", name: "Modern Skirt", price: 700, rating: "4.3", img: "https://sethnik.com/wp-content/uploads/2023/01/Kids-Designer-Georgette-Readymade-Lehenga-Choli-1-4.jpeg" },
+            { id: "k18", category: "Childrens Wear", sub: "Casuals", name: "Lavander Pajama Set", price: 400, rating: "4.6", img: "https://down-ph.img.susercontent.com/file/sg-11134201-7rff9-m41ry68e8pcib1" },
+            { id: "k19", category: "Childrens Wear", sub: "Traditional Wear", name: "Elegant Frock", price: 1050, rating: "4.4", img: "https://i.pinimg.com/736x/e6/f5/35/e6f535efec94415c584bf6cbdb8284d6.jpg" },
+            { id: "k20", category: "Childrens Wear", sub: "Modern Wear", name: "Dark Pink Princess Dress", price: 850, rating: "4.7", img: "https://cdn.shopify.com/s/files/1/1367/6549/products/DSC9931_1024x.jpg?v=1631014185" }
+        ];
+
+        const subs = {
+            "Mens Wear": ["Traditional Wear", "Modern Wear", "Shirts", "Jeans", "Tshirts"],
+            "Womens Wear": ["Traditional Wears", "Party Wear", "Modern Wear", "Kurti Sets", "Frocks"],
+            "Childrens Wear": ["Traditional Wear", "Modern Wear", "Casuals"]
+        };
+
+        let cartItems = []; 
+        let currentViewedProduct = null;
+
+        function showPage(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id + '-page').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function loadIndex() {
+            const grid = document.getElementById('main-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card" onclick="openShop('${p.id}')">
+                    <img src="${p.img}">
+                    <div class="p-info">
+                        <div class="p-name">${p.name}</div>
+                        <div class="p-rating">${p.rating} ⭐</div>
+                        <div class="p-price">₹${p.price}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCategory(cat) {
+            showPage('product');
+            document.getElementById('cat-header').innerText = cat;
+            const side = document.getElementById('sidebar-content');
+            side.innerHTML = subs[cat].map(s => `<div class="filter-item" onclick="filterItems('${cat}','${s}')">${s}</div>`).join('');
+            filterItems(cat, 'all');
+        }
+
+        function filterItems(cat, sub) {
+            const grid = document.getElementById('filtered-grid');
+            const data = products.filter(p => p.category === cat && (sub === 'all' || p.sub === sub));
+            grid.innerHTML = data.map(p => `
+                <div class="product-card" onclick="openShop('${p.id}')">
+                    <img src="${p.img}">
+                    <div class="p-info">
+                        <div class="p-name">${p.name}</div>
+                        <div class="p-rating">${p.rating} ⭐</div>
+                        <div class="p-price">₹${p.price}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openShop(id) {
+            showPage('shop');
+            currentViewedProduct = products.find(p => p.id === id);
+            document.getElementById('shop-img').innerHTML = `<img src="${currentViewedProduct.img}">`;
+            document.getElementById('shop-title').innerText = currentViewedProduct.name;
+            document.getElementById('shop-price').innerText = "₹" + currentViewedProduct.price;
+            document.getElementById('shop-rate').innerText = currentViewedProduct.rating + " ⭐ Rating";
+        }
+
+        function addToCart() {
+            const size = document.getElementById('size-dropdown').value;
+            const qty = document.getElementById('shop-qty').value;
+            cartItems.push({...currentViewedProduct, selectedSize: size, selectedQty: qty});
+            updateCartIcon();
+            document.getElementById('pop-cart').style.display = 'flex';
+        }
+
+        function openCart() {
+            showPage('cart');
+            const list = document.getElementById('cart-list');
+            if(cartItems.length === 0) {
+                list.innerHTML = "";
+                document.getElementById('cart-empty-txt').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('cart-empty-txt').classList.add('hidden');
+            list.innerHTML = cartItems.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.img}">
+                    <div style="flex:1">
+                        <h4 style="font-size:0.9rem">${item.name}</h4>
+                        <p style="font-size:0.8rem; color:#666">Size: ${item.selectedSize} | Qty: ${item.selectedQty}</p>
+                        <p><b>₹${item.price * item.selectedQty}</b></p>
+                    </div>
+                    <div style="color:red; cursor:pointer; font-weight:bold; font-size:0.8rem" onclick="removeCart(${index})">Remove</div>
+                </div>
+            `).join('');
+        }
+
+        function removeCart(index) {
+            cartItems.splice(index, 1);
+            updateCartIcon();
+            openCart();
+        }
+
+        function updateCartIcon() {
+            document.getElementById('cart-count').innerText = cartItems.length;
+        }
+
+        function goCheckoutDirect() {
+            showPage('delivery');
+            const size = document.getElementById('size-dropdown').value;
+            const qty = document.getElementById('shop-qty').value;
+            document.getElementById('checkout-item-details').innerHTML = `
+                <div style="display:flex; gap:15px; align-items:center;">
+                    <img src="${currentViewedProduct.img}" style="width:60px; height:80px; object-fit:cover; border-radius:5px">
+                    <div>
+                        <h4 style="font-size:0.9rem">${currentViewedProduct.name}</h4>
+                        <p style="font-size:0.8rem">Size: ${size} | Qty: ${qty}</p>
+                        <h3 style="color:var(--dark-violet)">Total: ₹${currentViewedProduct.price * qty}</h3>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPay() {
+            document.getElementById('online-details').className = 
+                document.getElementById('pay-select').value === 'online' ? '' : 'hidden';
+        }
+
+        function placeOrder() {
+            document.getElementById('pop-order').style.display = 'flex';
+        }
+
+        function closePop() { document.querySelectorAll('.overlay').forEach(o => o.style.display='none'); }
+        
+        function finalReset() {
+            closePop();
+            cartItems = [];
+            updateCartIcon();
+            showPage('index');
+        }
+
+        window.onload = loadIndex;
+    </script>
+</body>
+</html>
